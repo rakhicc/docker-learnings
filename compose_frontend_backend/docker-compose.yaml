@@ -1,0 +1,46 @@
+services:
+  frontend:
+    build:
+      context: ../clicker/material-applications/example-frontend/
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8000/api
+    depends_on:
+      - backend
+
+  backend:
+    build: ../clicker/material-applications/example-backend/
+    environment:
+      - REDIS_HOST=redis
+      - POSTGRES_HOST=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    depends_on:
+      - redis
+      - postgres
+    restart: unless-stopped
+
+  redis:
+    image: redis
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=postgres
+    volumes:
+      - ./database:/var/lib/postgresql
+
+  nginx:
+    image: nginx:1.19-alpine
+    ports:
+      - 8000:80
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="gMORn1AujfWlYeeILf6K">
+    <mxGraphModel dx="928" dy="613" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="x7YUdp180rPu6XCEoL6c-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Your Computer&lt;/b&gt;&lt;br&gt;Runs: kubectl&lt;br&gt;(Sends Deploy Instructions)" vertex="1">
+          <mxGeometry height="80" width="180" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;The Internet&lt;/b&gt;&lt;br&gt;Generates HTTP Message&lt;br&gt;(User Traffic)" vertex="1">
+          <mxGeometry height="80" width="180" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-3" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;startSize=40;dashed=1;" value="&lt;b&gt;Kubernetes Cluster Boundary&lt;/b&gt;" vertex="1">
+          <mxGeometry height="560" width="760" x="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-4" parent="x7YUdp180rPu6XCEoL6c-3" style="swimlane;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;startSize=30;" value="&lt;b&gt;Host Machine 1: Control Plane Node&lt;/b&gt;&lt;br&gt;(Master Node)" vertex="1">
+          <mxGeometry height="240" width="200" x="30" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-5" parent="x7YUdp180rPu6XCEoL6c-4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" value="&lt;b&gt;kube-apiserver&lt;/b&gt;&lt;br&gt;Validates &amp; Configures Cluster" vertex="1">
+          <mxGeometry height="60" width="160" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-6" parent="x7YUdp180rPu6XCEoL6c-4" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#9673a6;" value="&lt;b&gt;etcd&lt;/b&gt;&lt;br&gt;Cluster State Storage" vertex="1">
+          <mxGeometry height="80" width="100" x="50" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-7" parent="x7YUdp180rPu6XCEoL6c-3" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;startSize=30;" value="&lt;b&gt;Host Machine 2: Worker Node A&lt;/b&gt;" vertex="1">
+          <mxGeometry height="210" width="470" x="260" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-8" parent="x7YUdp180rPu6XCEoL6c-7" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;Service: Blog-SVC&lt;/b&gt;&lt;br&gt;(Routes HTTP Traffic)" vertex="1">
+          <mxGeometry height="60" width="130" x="20" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-9" parent="x7YUdp180rPu6XCEoL6c-7" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;startSize=25;" value="&lt;b&gt;Pod: Blog Web Application&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="270" x="180" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-10" parent="x7YUdp180rPu6XCEoL6c-9" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" value="&lt;b&gt;Container&lt;/b&gt;&lt;br&gt;(Node.js Engine / HTML)" vertex="1">
+          <mxGeometry height="65" width="110" x="20" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-11" parent="x7YUdp180rPu6XCEoL6c-9" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffffff;strokeColor=#d6b656;" value="&lt;b&gt;Volume&lt;/b&gt;&lt;br&gt;(Local Storage)" vertex="1">
+          <mxGeometry height="65" width="90" x="160" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-12" parent="x7YUdp180rPu6XCEoL6c-3" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;startSize=30;" value="&lt;b&gt;Host Machine 3: Worker Node B&lt;/b&gt;" vertex="1">
+          <mxGeometry height="240" width="470" x="260" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-13" parent="x7YUdp180rPu6XCEoL6c-12" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;Service: Game-SVC&lt;/b&gt;&lt;br&gt;(Exposes Port 7777)" vertex="1">
+          <mxGeometry height="60" width="130" x="20" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-14" parent="x7YUdp180rPu6XCEoL6c-12" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;startSize=25;" value="&lt;b&gt;Pod: Video Game Server&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="270" x="180" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-15" parent="x7YUdp180rPu6XCEoL6c-14" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;" value="&lt;b&gt;Container&lt;/b&gt;&lt;br&gt;(Game Binary Engine)" vertex="1">
+          <mxGeometry height="65" width="110" x="20" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-16" parent="x7YUdp180rPu6XCEoL6c-14" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffffff;strokeColor=#d6b656;" value="&lt;b&gt;Volume&lt;/b&gt;&lt;br&gt;(Player Save States)" vertex="1">
+          <mxGeometry height="65" width="90" x="160" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-17" parent="1" style="shape=database;whiteSpace=wrap;html=1;fillColor=#e3c800;fontColor=#000000;strokeColor=#B09500;" value="&lt;b&gt;External Machine / API&lt;/b&gt;&lt;br&gt;Managed PostgreSQL Cloud DB&lt;br&gt;(Not part of K8s cluster)" vertex="1">
+          <mxGeometry height="100" width="180" x="840" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-18" edge="1" parent="1" source="x7YUdp180rPu6XCEoL6c-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#0000FF;" target="x7YUdp180rPu6XCEoL6c-5" value="kubectl apply -f deployment.yaml">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-19" edge="1" parent="1" source="x7YUdp180rPu6XCEoL6c-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#FF0000;" target="x7YUdp180rPu6XCEoL6c-8" value="HTTP Message (GET /index.html)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-20" edge="1" parent="1" source="x7YUdp180rPu6XCEoL6c-8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#FF0000;" target="x7YUdp180rPu6XCEoL6c-10" value="Routes Traffic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x7YUdp180rPu6XCEoL6c-21" edge="1" parent="1" source="x7YUdp180rPu6XCEoL6c-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;dashed=1;strokeColor=#7F00FF;" target="x7YUdp180rPu6XCEoL6c-17" value="Persists Data via SQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
